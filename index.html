@@ -15,12 +15,35 @@
 
 <!-- ===== Entrance gate ===== -->
 <div id="gate">
-  <img class="g-logo" src="assets/q-logo.jpg" alt="Qliqora logo">
-  <h1>QLIQORA</h1>
-  <p>Websites That Sell</p>
-  <button id="enterBtn" aria-label="Enter the Qliqora website">Q</button>
-  <small>Tap to enter</small>
+  <div class="gate-top">
+    <h1>QLIQORA</h1>
+    <p>Websites That Sell</p>
+    <span class="gate-rule" aria-hidden="true"></span>
+  </div>
+  <div class="gate-enter">
+    <button id="enterBtn" aria-label="Enter the Qliqora website">
+      <img src="assets/q-logo.jpg" alt="Qliqora logo — tap to enter">
+    </button>
+    <small>Tap the Q to enter</small>
+  </div>
 </div>
+<noscript><style>#gate{display:none}</style></noscript>
+<script>
+/* Gate safety net: binds only if the main script has not bound the button within 1.2s.
+   Guarantees no visitor is ever stuck on the gate. */
+setTimeout(function(){
+  if(window.__qGateReady) return;
+  var b = document.getElementById("enterBtn"), g = document.getElementById("gate");
+  if(!b || !g) return;
+  b.addEventListener("click", function(){
+    if(g.classList.contains("gone")) return;
+    try{ sessionStorage.setItem("q_entered", "1"); }catch(e){}
+    g.classList.add("gone");
+    document.body.style.overflow = "";
+    setTimeout(function(){ g.style.display = "none"; }, 700);
+  });
+}, 1200);
+</script>
 
 <!-- ===== Header ===== -->
 <header>
@@ -41,6 +64,7 @@
     <a class="chip" href="work.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>Our Work</a>
     <a class="chip" href="packages.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 7h16l-1.5 12a1 1 0 0 1-1 .9h-11a1 1 0 0 1-1-.9L4 7z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>Packages</a>
     <a class="chip" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10 20 4 14 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>Contact</a>
+    <a class="chip" href="#raziel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></svg>Raziel</a>
     <a class="chip" href="https://wa.me/923100113736?text=Assalam-o-Alaikum%2C%20I%20want%20a%20free%20demo%20website%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1-4.4A8.5 8.5 0 1 1 21 11.5z"/></svg>Free Demo</a>
   </div>
 </div>
@@ -55,6 +79,21 @@
       <a class="btn btn-ghost" href="work.html">See our work</a>
     </div>
     <p class="hero-note">Free demo first — <b>you pay only if you love it.</b></p>
+    <div class="hero-visual rv">
+      <div class="phone">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <img src="assets/verde.jpg" alt="Verde Living — a live online store built by Qliqora">
+        <div class="phone-caption">
+          <div><b>Verde Living</b><small>Online store — live demo build</small></div>
+          <span class="live-chip">Live</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>8</b><span>live demo builds</span></div>
+        <div><b>Free</b><span>demo before you pay</span></div>
+        <div><b>Fixed</b><span>prices, in writing</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -79,12 +118,12 @@
     <h2 class="sec-title">Websites for businesses like yours</h2>
     <p class="sec-sub">Every build is premium, mobile-first and made to take orders, bookings and calls — not just to look nice.</p>
     <div class="grid grid-3">
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12a1 1 0 0 1-1 .9h-11a1 1 0 0 1-1-.9L4 7z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg></div><h3>Online Stores</h3><p>Products, cart and an Order Now checkout — Cash on Delivery, card or mobile wallet.</p></div>
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21.5c4.1 0 6.5-2.6 6.5-6 0-2.8-1.8-5-3.2-6.5C13.9 7.5 13 5.8 13 3c-2.8 1.9-4.2 4-4.3 6.5C7.9 8.6 7.3 7.7 7 6.3 5.9 7.8 5.2 9.6 5.2 12c0 4.7 2.4 9.5 6.8 9.5z"/></svg></div><h3>Restaurants &amp; Cafes</h3><p>A menu that sells, table-side ordering flow and a checkout your customers finish.</p></div>
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.7 20 19M8.2 15.3 20 5"/></svg></div><h3>Salons &amp; Barbers</h3><p>Services, packages and booking with time slots — clients book themselves, you just show up.</p></div>
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.3C7.2 16.5 4 13.4 4 9.9A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.7c0 3.5-3.2 6.6-8 10.4z"/><path d="M7 12h2.6l1.3-2.4 2 3.6L14.2 12H17"/></svg></div><h3>Clinics</h3><p>Doctors, treatments and appointment booking that patients actually complete.</p></div>
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M8.5 21h7M12 5.5H5.5M12 5.5h6.5M5.5 5.5 3.3 11a3.1 3.1 0 0 0 4.4 0L5.5 5.5zm13 0L16.3 11a3.1 3.1 0 0 0 4.4 0L18.5 5.5z"/></svg></div><h3>Law Firms</h3><p>Practice areas, lawyer profiles and consultation booking that builds instant trust.</p></div>
-      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1-4.4A8.5 8.5 0 1 1 21 11.5z"/></svg></div><h3>Something else?</h3><p>If your customers find you online, we can build the website they buy from. Ask us for a free demo.</p></div>
+      <div class="card rv"><div class="card-img"><img src="assets/verde.jpg" alt="Verde Living online store built by Qliqora"></div><h3>Online Stores</h3><p>Products, cart and an Order Now checkout — Cash on Delivery, card or mobile wallet.</p></div>
+      <div class="card rv"><div class="card-img"><img src="assets/spice.jpg" alt="SPICE ROUTE restaurant website built by Qliqora"></div><h3>Restaurants &amp; Cafes</h3><p>A menu that sells, table-side ordering flow and a checkout your customers finish.</p></div>
+      <div class="card rv"><div class="card-img"><img src="assets/glow.jpg" alt="GLOW STUDIO salon website built by Qliqora"></div><h3>Salons &amp; Barbers</h3><p>Services, packages and booking with time slots — clients book themselves, you just show up.</p></div>
+      <div class="card rv"><div class="card-img"><img src="assets/vita.jpg" alt="VITA CLINIC medical website built by Qliqora"></div><h3>Clinics</h3><p>Doctors, treatments and appointment booking that patients actually complete.</p></div>
+      <div class="card rv"><div class="card-img"><img src="assets/veritas.jpg" alt="VERITAS LAW firm website built by Qliqora"></div><h3>Law Firms</h3><p>Practice areas, lawyer profiles and consultation booking that builds instant trust.</p></div>
+      <div class="card rv"><div class="card-img"><img src="assets/ember.jpg" alt="Ember n Grill restaurant website built by Qliqora"></div><h3>Something else?</h3><p>If your customers find you online, we can build the website they buy from. Ask us for a free demo.</p></div>
     </div>
   </div>
 </section>
@@ -114,6 +153,48 @@
       </article>
     </div>
     <div style="margin-top:22px"><a class="btn btn-ghost" href="work.html">View all work <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== Raziel ===== -->
+<section class="raziel-sec" id="raziel">
+  <svg class="web web-tl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="rgba(255,255,255,.13)" stroke-width="1.2">
+      <path d="M0,0 L150,18"/><path d="M0,0 L118,64"/><path d="M0,0 L64,118"/><path d="M0,0 L18,150"/>
+      <path d="M150,18 Q100,30 118,64"/><path d="M118,64 Q78,78 64,118"/><path d="M64,118 Q30,100 18,150"/>
+      <path d="M96,10 Q64,20 74,40"/><path d="M74,40 Q48,48 40,74"/><path d="M40,74 Q20,64 10,96"/>
+    </g>
+    <path d="M0,0 L140,140" stroke="rgba(179,0,27,.45)" stroke-width="1.2"/>
+  </svg>
+  <svg class="web web-br" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="rgba(255,255,255,.13)" stroke-width="1.2">
+      <path d="M0,0 L150,18"/><path d="M0,0 L118,64"/><path d="M0,0 L64,118"/><path d="M0,0 L18,150"/>
+      <path d="M150,18 Q100,30 118,64"/><path d="M118,64 Q78,78 64,118"/><path d="M64,118 Q30,100 18,150"/>
+      <path d="M96,10 Q64,20 74,40"/><path d="M74,40 Q48,48 40,74"/><path d="M40,74 Q20,64 10,96"/>
+    </g>
+    <path d="M0,0 L140,140" stroke="rgba(179,0,27,.45)" stroke-width="1.2"/>
+  </svg>
+  <div class="wrap">
+    <span class="sec-tag">Meet the founder</span>
+    <h2 class="sec-title">Raziel — the backbone of Qliqora</h2>
+    <p class="sec-sub">One studio, one standard: if it carries the Qliqora name, it passed through his hands.</p>
+    <div class="raziel-grid">
+      <div class="raziel-frame rv">
+        <img src="assets/raziel.jpg" alt="Raziel, founder of Qliqora, in his signature black mask and white hoodie">
+        <span class="raziel-badge">CEO — Qliqora</span>
+      </div>
+      <div class="raziel-copy rv">
+        <p class="lead-line">Every Qliqora website passes through one pair of hands — his.</p>
+        <p>Raziel founded Qliqora and runs this studio end to end. He plans every website, builds every page and delivers every project himself. No account managers, no hand-offs, no messages lost between departments.</p>
+        <p>That is why clients talk to him directly. The person who answers your WhatsApp is the same person who will build your website — and he treats your business like his own name is on the door. Because it is.</p>
+        <div class="fact-chips">
+          <span>CEO, Qliqora</span>
+          <span>Builds every site himself</span>
+          <span>Replies on WhatsApp himself</span>
+        </div>
+        <a class="btn" href="https://wa.me/923100113736?text=Assalam-o-Alaikum%20Raziel%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Talk to Raziel <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -193,8 +274,8 @@
       <div>
         <h4>Follow &amp; contact</h4>
         <ul>
-          <li><a href="https://www.instagram.com/qliqora.studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#e10600"/></svg>Instagram</a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=61596597167353" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14.2 8.2h2.6V4.6h-2.6A4.4 4.4 0 0 0 9.8 9v2.4H7.4v3.5h2.4v6h3.5v-6h2.5l.5-3.5h-3V9.2c0-.6.4-1 .9-1z" fill="#e10600"/></svg>Facebook</a></li>
+          <li><a href="https://www.instagram.com/qliqora.studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#b3001b"/></svg>Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61596597167353" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14.2 8.2h2.6V4.6h-2.6A4.4 4.4 0 0 0 9.8 9v2.4H7.4v3.5h2.4v6h3.5v-6h2.5l.5-3.5h-3V9.2c0-.6.4-1 .9-1z" fill="#b3001b"/></svg>Facebook</a></li>
           <li><a href="https://wa.me/923100113736" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1-4.4A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a></li>
           <li><a href="mailto:qliqorastud@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>qliqorastud@gmail.com</a></li>
         </ul>

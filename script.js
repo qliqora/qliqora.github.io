@@ -36,14 +36,19 @@
     if(entered){ gate.style.display = "none"; }
     else{
       document.body.style.overflow = "hidden";
-      var btn = document.getElementById("enterBtn");
-      btn.addEventListener("click", function(){
-        chime();
+      var dismissGate = function(){
+        if(gate.classList.contains("gone")) return;
+        try{ chime(); }catch(e){ /* sound must never block entry */ }
         try{ sessionStorage.setItem("q_entered", "1"); }catch(e){}
         gate.classList.add("gone");
         document.body.style.overflow = "";
-        setTimeout(function(){ gate.style.display = "none"; }, 650);
-      });
+        setTimeout(function(){ gate.style.display = "none"; }, 700);
+      };
+      var enterBtn = document.getElementById("enterBtn");
+      if(enterBtn){
+        enterBtn.addEventListener("click", dismissGate);
+        window.__qGateReady = true; /* tells the inline safety net to stand down */
+      }
     }
   }
 
