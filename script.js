@@ -38,13 +38,21 @@
     src.connect(flt); flt.connect(g); g.connect(c.destination);
     src.start(t); src.stop(t + dur + 0.05);
   }
+  /* Sound split: thwip ONLY on button clicks. Every slide / slideshow
+     movement gets ONLY a smooth whoosh — never the thwip. */
   function thwip(){ try{ noiseBurst(0.09, 2600, 480, 0.09); tone(320, 0, 0.07, 0.014, "triangle"); }catch(e){} }
   function whoosh(){ try{ noiseBurst(0.55, 260, 1350, 0.042); }catch(e){} }
-  function slideSnd(){ try{ noiseBurst(0.22, 900, 320, 0.03); tone(235, 0, 0.18, 0.01, "sine"); }catch(e){} }
+  function slideSnd(){ try{ noiseBurst(0.45, 300, 1150, 0.035); }catch(e){} }
+
+  /* slideshow whoosh stays silent until the visitor has touched the page
+     (browser autoplay rules + no surprise sound on load) */
+  var interacted = false;
+  document.addEventListener("pointerdown", function(){ interacted = true; }, {once:true});
+  document.addEventListener("keydown", function(){ interacted = true; }, {once:true});
 
   document.addEventListener("click", function(e){
     if(e.target.closest("#enterBtn, .slider-arrow, .slider-dot")) return; /* those play their own sounds */
-    var t = e.target.closest("button, .btn, .chip, .back-btn, .contact-card");
+    var t = e.target.closest("button, .btn, .chip, .back-btn, .contact-card, .tabbar a");
     if(t) thwip();
   });
 
@@ -222,6 +230,53 @@
       }, true);
     }
   });
+
+  /* ---------- hero store slideshow (home phone) ----------
+     All 8 stores crossfade one by one; caption + dots follow.
+     Movement sound = smooth whoosh only, and only after first touch. */
+  var heroShow = document.getElementById("heroShow");
+  if(heroShow){
+    var himgs = heroShow.querySelectorAll("img");
+    var hName = document.getElementById("heroName");
+    var hSub  = document.getElementById("heroSub");
+    var hCap  = document.getElementById("heroCap");
+    var hDotsBox = document.getElementById("heroDots");
+    var hIdx = 0, hDots = [], hVisible = true, hTimer = null;
+    himgs.forEach(function(_, i){
+      var s = document.createElement("span");
+      if(i === 0) s.className = "on";
+      hDotsBox.appendChild(s); hDots.push(s);
+    });
+    var hReduce = false;
+    try{ hReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+    function heroNext(){
+      var next = (hIdx + 1) % himgs.length;
+      himgs[hIdx].classList.remove("on");
+      himgs[next].classList.add("on");
+      hDots[hIdx].classList.remove("on");
+      hDots[next].classList.add("on");
+      hIdx = next;
+      if(hCap && hName && hSub){
+        hCap.classList.add("fading");
+        setTimeout(function(){
+          hName.textContent = himgs[hIdx].getAttribute("data-name") || "";
+          hSub.textContent  = himgs[hIdx].getAttribute("data-sub") || "";
+          hCap.classList.remove("fading");
+        }, 360);
+      }
+      if(interacted && hVisible && !document.hidden) slideSnd();
+    }
+    if(!hReduce && himgs.length > 1){
+      hTimer = setInterval(function(){
+        if(hVisible && !document.hidden) heroNext();
+      }, 3400);
+      if("IntersectionObserver" in window){
+        new IntersectionObserver(function(en){
+          hVisible = en[0].isIntersecting;
+        }, {threshold: 0.25}).observe(heroShow);
+      }
+    }
+  }
 
   /* ---------- footer year ---------- */
   var y = document.getElementById("yr");
