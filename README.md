@@ -1,1 +1,0 @@
-# Qliqora official website
