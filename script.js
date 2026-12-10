@@ -20,15 +20,38 @@
     o.connect(g); g.connect(c.destination);
     o.start(start); o.stop(start + dur + 0.05);
   }
-  function chime(){ tone(659.25, 0, 0.35, 0.06); tone(987.77, 0.09, 0.45, 0.05); }
-  function clickSnd(){ tone(1250, 0, 0.07, 0.018, "triangle"); }
+  /* noise burst through a sweeping filter — the base of thwip / whoosh / slide */
+  function noiseBurst(dur, fFrom, fTo, vol, type){
+    var c = ctx(); if(!c) return;
+    var t = c.currentTime;
+    var len = Math.max(1, (c.sampleRate * dur) | 0);
+    var buf = c.createBuffer(1, len, c.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i = 0; i < len; i++){ d[i] = (Math.random() * 2 - 1) * (1 - i / len); }
+    var src = c.createBufferSource(); src.buffer = buf;
+    var flt = c.createBiquadFilter(); flt.type = type || "bandpass"; flt.Q.value = 1.1;
+    flt.frequency.setValueAtTime(fFrom, t);
+    flt.frequency.exponentialRampToValueAtTime(Math.max(fTo, 1), t + dur);
+    var g = c.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(flt); flt.connect(g); g.connect(c.destination);
+    src.start(t); src.stop(t + dur + 0.05);
+  }
+  function thwip(){ try{ noiseBurst(0.09, 2600, 480, 0.09); tone(320, 0, 0.07, 0.014, "triangle"); }catch(e){} }
+  function whoosh(){ try{ noiseBurst(0.55, 260, 1350, 0.042); }catch(e){} }
+  function slideSnd(){ try{ noiseBurst(0.22, 900, 320, 0.03); tone(235, 0, 0.18, 0.01, "sine"); }catch(e){} }
 
   document.addEventListener("click", function(e){
-    var t = e.target.closest(".btn, .chip, .chat-chips button, .back-btn, .contact-card");
-    if(t) clickSnd();
+    if(e.target.closest("#enterBtn, .slider-arrow, .slider-dot")) return; /* those play their own sounds */
+    var t = e.target.closest("button, .btn, .chip, .back-btn, .contact-card");
+    if(t) thwip();
   });
 
-  /* ---------- entrance gate (home only) ---------- */
+  /* ---------- entrance gate (home only) ----------
+     Tap the mask button: the little Raziel figure pops out, shoots a web to
+     the top of the screen, and the web pulls the whole gate up into home.
+     Every step is best-effort — any failure falls back to a plain fade. */
   var gate = document.getElementById("gate");
   if(gate){
     var entered = false;
@@ -36,17 +59,41 @@
     if(entered){ gate.style.display = "none"; }
     else{
       document.body.style.overflow = "hidden";
-      var dismissGate = function(){
-        if(gate.classList.contains("gone")) return;
-        try{ chime(); }catch(e){ /* sound must never block entry */ }
-        try{ sessionStorage.setItem("q_entered", "1"); }catch(e){}
+      var finishGate = function(){
+        if(gate.style.display === "none") return;
+        gate.style.display = "none";
+        document.body.style.overflow = "";
+      };
+      var plainDismiss = function(){
+        if(gate.style.display === "none") return;
         gate.classList.add("gone");
         document.body.style.overflow = "";
-        setTimeout(function(){ gate.style.display = "none"; }, 700);
+        setTimeout(finishGate, 700);
+      };
+      var enterSite = function(){
+        if(gate.classList.contains("gone") || gate.classList.contains("pulled")) return;
+        try{ sessionStorage.setItem("q_entered", "1"); }catch(e){}
+        var reduce = false;
+        try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+        if(reduce){ plainDismiss(); return; }
+        try{
+          thwip();                                   /* figure jumps out */
+          gate.classList.add("fig-out");
+          setTimeout(function(){                     /* web shoots up */
+            thwip();
+            gate.classList.add("web-out");
+          }, 240);
+          setTimeout(function(){                     /* web pulls the gate up */
+            whoosh();
+            gate.classList.add("pulled");
+          }, 560);
+          setTimeout(finishGate, 1500);
+        }catch(e){ plainDismiss(); }
+        setTimeout(finishGate, 2400);                /* hard failsafe — nobody stays stuck */
       };
       var enterBtn = document.getElementById("enterBtn");
       if(enterBtn){
-        enterBtn.addEventListener("click", dismissGate);
+        enterBtn.addEventListener("click", enterSite);
         window.__qGateReady = true; /* tells the inline safety net to stand down */
       }
     }
@@ -84,7 +131,7 @@
 
   var RULES = [
     { k:["price","cost","rate","charge","package","pkr","kitna","fees"],
-      a:"Our prices are simple. <b>Premium Business Website — PKR 15,000</b> (limited-time offer: PKR 10,000). <b>Online Store — PKR 15,000.</b> <b>One-Page Website — PKR 15,000.</b> <b>Care Package — PKR 5,000/month.</b> Full details are on the Packages page." },
+      a:"Our prices are simple. <b>Premium Business Website — PKR 15,000</b> (limited-time offer: PKR 10,000). <b>Online Store — PKR 15,000.</b> <b>One-Page Website — PKR 10,000.</b> <b>Care Package — PKR 5,000/month.</b> Full details are on the Packages page." },
     { k:["demo","free","sample","example","dekh"],
       a:"Your first demo is <b>free</b>. We build your own business as a sample website, you see it on your phone, and only then decide. Nothing to lose. <a href='" + WA + "' target='_blank' rel='noopener'>Start your free demo on WhatsApp</a>." },
     { k:["order","buy","start","book","chahiye","banwana"],
@@ -132,6 +179,49 @@
       b.addEventListener("click", function(){ send(b.getAttribute("data-q")); });
     });
   }
+
+  /* ---------- sliders (stores on home, packages page) ---------- */
+  document.querySelectorAll("[data-slider]").forEach(function(root){
+    var track = root.querySelector(".slider-track");
+    var slides = root.querySelectorAll(".slide");
+    var dotsBox = root.querySelector(".slider-dots");
+    if(!track || !slides.length || !dotsBox) return;
+    var idx = 0, dots = [];
+    slides.forEach(function(_, i){
+      var d = document.createElement("button");
+      d.className = "slider-dot" + (i === 0 ? " on" : "");
+      d.setAttribute("aria-label", "Go to slide " + (i + 1));
+      d.addEventListener("click", function(){ goTo(i); });
+      dotsBox.appendChild(d); dots.push(d);
+    });
+    function goTo(i){
+      idx = (i + slides.length) % slides.length;
+      track.style.transform = "translateX(" + (-idx * 100) + "%)";
+      dots.forEach(function(d, j){ d.classList.toggle("on", j === idx); });
+      slideSnd();
+    }
+    var prev = root.querySelector("[data-prev]"), next = root.querySelector("[data-next]");
+    if(prev) prev.addEventListener("click", function(){ goTo(idx - 1); });
+    if(next) next.addEventListener("click", function(){ goTo(idx + 1); });
+    /* touch / pointer swipe, with click suppression so a swipe never taps a link */
+    var view = root.querySelector(".slider-view"), startX = null, suppress = false;
+    if(view){
+      view.addEventListener("pointerdown", function(e){ startX = e.clientX; });
+      view.addEventListener("pointerup", function(e){
+        if(startX === null) return;
+        var dx = e.clientX - startX; startX = null;
+        if(Math.abs(dx) > 42){
+          suppress = true;
+          goTo(idx + (dx < 0 ? 1 : -1));
+          setTimeout(function(){ suppress = false; }, 350);
+        }
+      });
+      view.addEventListener("pointercancel", function(){ startX = null; });
+      view.addEventListener("click", function(e){
+        if(suppress){ e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    }
+  });
 
   /* ---------- footer year ---------- */
   var y = document.getElementById("yr");

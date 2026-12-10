@@ -16,15 +16,51 @@
 <!-- ===== Entrance gate ===== -->
 <div id="gate">
   <div class="gate-top">
+    <img class="gate-logo" src="assets/q-logo.jpg" alt="Qliqora">
     <h1>QLIQORA</h1>
     <p>Websites That Sell</p>
     <span class="gate-rule" aria-hidden="true"></span>
   </div>
+
+  <div class="webline" aria-hidden="true"></div>
+  <div id="gateFig" aria-hidden="true">
+    <svg viewBox="0 0 120 168">
+      <path d="M72 68 Q88 48 97 22" stroke="#f2f2f2" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="98" cy="18" r="6" fill="#111111"/>
+      <path d="M48 68 Q34 84 30 104" stroke="#f2f2f2" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="30" cy="106" r="5.5" fill="#111111"/>
+      <ellipse cx="60" cy="34" rx="30" ry="30" fill="#f2f2f2"/>
+      <path d="M42 118 L40 152 L55 152 L57 120 Z" fill="#111111"/>
+      <path d="M63 120 L65 152 L80 152 L78 118 Z" fill="#111111"/>
+      <ellipse cx="47" cy="156" rx="9" ry="4.5" fill="#1c1c1c"/>
+      <ellipse cx="73" cy="156" rx="9" ry="4.5" fill="#1c1c1c"/>
+      <path d="M38 62 Q60 54 82 62 L88 116 Q60 124 32 116 Z" fill="#f5f5f5"/>
+      <path d="M46 100 H74 L70 115 H50 Z" fill="none" stroke="#d8d8d8" stroke-width="2"/>
+      <path d="M55 62 L57 74 M65 62 L63 74" stroke="#cfcfcf" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="73" cy="86" r="6.5" fill="#b3001b"/>
+      <text x="73" y="89.5" text-anchor="middle" font-family="Archivo, sans-serif" font-size="9" font-weight="800" fill="#ffffff">Q</text>
+      <ellipse cx="60" cy="36" rx="21" ry="24" fill="#0a0a0a"/>
+      <path d="M47 32 Q53 27 58 30 Q57 37 51 39 Q46 38 47 32 Z" fill="#ffffff"/>
+      <path d="M73 32 Q67 27 62 30 Q63 37 69 39 Q74 38 73 32 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+
   <div class="gate-enter">
     <button id="enterBtn" aria-label="Enter the Qliqora website">
-      <img src="assets/q-logo.jpg" alt="Qliqora logo — tap to enter">
+      <svg class="mask-face" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 C71 4 87 22 87 47 C87 71 69 96 50 96 C31 96 13 71 13 47 C13 22 29 4 50 4 Z" fill="#161616" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>
+        <g stroke="#333333" stroke-width="1.1" fill="none">
+          <path d="M50 6 V94"/>
+          <path d="M14 38 Q50 50 86 38"/>
+          <path d="M15 60 Q50 72 85 60"/>
+          <path d="M26 12 Q40 48 32 90"/>
+          <path d="M74 12 Q60 48 68 90"/>
+        </g>
+        <path d="M27 41 Q39 31 48 36 Q46 49 37 55 Q27 53 27 41 Z" fill="#ffffff"/>
+        <path d="M73 41 Q61 31 52 36 Q54 49 63 55 Q73 53 73 41 Z" fill="#ffffff"/>
+      </svg>
     </button>
-    <small>Tap the Q to enter</small>
+    <small>Tap to enter</small>
   </div>
 </div>
 <noscript><style>#gate{display:none}</style></noscript>
@@ -71,6 +107,22 @@ setTimeout(function(){
 
 <!-- ===== Hero ===== -->
 <section class="hero">
+  <svg class="web web-hero-tl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="rgba(255,255,255,.12)" stroke-width="1.2">
+      <path d="M0,0 L150,18"/><path d="M0,0 L118,64"/><path d="M0,0 L64,118"/><path d="M0,0 L18,150"/>
+      <path d="M150,18 Q100,30 118,64"/><path d="M118,64 Q78,78 64,118"/><path d="M64,118 Q30,100 18,150"/>
+      <path d="M96,10 Q64,20 74,40"/><path d="M74,40 Q48,48 40,74"/><path d="M40,74 Q20,64 10,96"/>
+    </g>
+    <path d="M0,0 L140,140" stroke="rgba(179,0,27,.4)" stroke-width="1.2"/>
+  </svg>
+  <svg class="web web-hero-tr" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="rgba(255,255,255,.12)" stroke-width="1.2">
+      <path d="M0,0 L150,18"/><path d="M0,0 L118,64"/><path d="M0,0 L64,118"/><path d="M0,0 L18,150"/>
+      <path d="M150,18 Q100,30 118,64"/><path d="M118,64 Q78,78 64,118"/><path d="M64,118 Q30,100 18,150"/>
+      <path d="M96,10 Q64,20 74,40"/><path d="M74,40 Q48,48 40,74"/><path d="M40,74 Q20,64 10,96"/>
+    </g>
+    <path d="M0,0 L140,140" stroke="rgba(179,0,27,.4)" stroke-width="1.2"/>
+  </svg>
   <div class="wrap">
     <h1>Your customers find you on Instagram. <span class="red">They buy on a website.</span></h1>
     <p class="lead">Qliqora builds premium websites for businesses that live on social media — online stores, restaurants, salons, clinics and law firms. Your page gets the attention. Your website closes the sale.</p>
@@ -134,23 +186,48 @@ setTimeout(function(){
     <span class="sec-tag">Recent work</span>
     <h2 class="sec-title">Real websites. Open them yourself</h2>
     <p class="sec-sub">These are live demo builds. Tap any one and walk through it like a customer would.</p>
-    <div class="grid grid-2">
-      <article class="work-card rv">
-        <div class="thumb"><img src="assets/verde.jpg" alt="Verde Living home accessories store website"></div>
-        <div class="wc-body"><span class="niche">Home Accessories Store</span><h3>Verde Living</h3><p>A calm, premium store with a full cart and Order Now checkout.</p><a class="btn" href="https://qliqora.github.io/home-accessories-store/" target="_blank" rel="noopener">Visit live site</a></div>
-      </article>
-      <article class="work-card rv">
-        <div class="thumb"><img src="assets/redvolt.jpg" alt="RedVolt electronics store website"></div>
-        <div class="wc-body"><span class="niche">Electronics Store</span><h3>RedVolt</h3><p>High-energy electronics store with product pages and fast checkout.</p><a class="btn" href="https://qliqora.github.io/redvolt-electronics-store/" target="_blank" rel="noopener">Visit live site</a></div>
-      </article>
-      <article class="work-card rv">
-        <div class="thumb"><img src="assets/spice.jpg" alt="SPICE ROUTE restaurant website"></div>
-        <div class="wc-body"><span class="niche">Restaurant</span><h3>SPICE·ROUTE</h3><p>A swipe-through menu and a three-step order flow that ends in a confirmed order.</p><a class="btn" href="https://qliqora.github.io/spice-route-restaurant-demo/" target="_blank" rel="noopener">Visit live site</a></div>
-      </article>
-      <article class="work-card rv">
-        <div class="thumb"><img src="assets/glow.jpg" alt="GLOW STUDIO salon website"></div>
-        <div class="wc-body"><span class="niche">Beauty Salon</span><h3>GLOW·STUDIO</h3><p>Services and packages with booking that flies straight into the client’s list.</p><a class="btn" href="https://qliqora.github.io/glow-studio-salon-demo/" target="_blank" rel="noopener">Visit live site</a></div>
-      </article>
+    <div class="slider" data-slider>
+      <div class="slider-view">
+        <div class="slider-track">
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/verde.jpg" alt="Verde Living home accessories store website"></div>
+            <div class="wc-body"><span class="niche">Home Accessories Store</span><h3>Verde Living</h3><p>A calm cream-and-green store with product pages, a cart and a full Order Now checkout.</p><a class="btn" href="https://qliqora.github.io/home-accessories-store/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/spice.jpg" alt="SPICE ROUTE restaurant website"></div>
+            <div class="wc-body"><span class="niche">Restaurant</span><h3>SPICE·ROUTE</h3><p>A swipe-through menu where dishes fly into the order, then a clean three-step checkout.</p><a class="btn" href="https://qliqora.github.io/spice-route-restaurant-demo/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/glow.jpg" alt="GLOW STUDIO salon website"></div>
+            <div class="wc-body"><span class="niche">Beauty Salon</span><h3>GLOW·STUDIO</h3><p>Services and packages that fly into the client’s list, with booking and slot selection built in.</p><a class="btn" href="https://qliqora.github.io/glow-studio-salon-demo/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/vita.jpg" alt="VITA CLINIC medical website"></div>
+            <div class="wc-body"><span class="niche">Medical Clinic</span><h3>VITA·CLINIC</h3><p>Doctors, treatments and appointment booking in a clean blue-and-white clinic site.</p><a class="btn" href="https://qliqora.github.io/vita-clinic-medical-demo/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/veritas.jpg" alt="VERITAS LAW firm website"></div>
+            <div class="wc-body"><span class="niche">Law Firm</span><h3>VERITAS·LAW</h3><p>Practice areas, chamber profile and consultation booking — the site that made advocates message us first.</p><a class="btn" href="https://qliqora.github.io/veritas-law-law-firm-demo/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/ember.jpg" alt="Ember n Grill restaurant website"></div>
+            <div class="wc-body"><span class="niche">Grill Restaurant</span><h3>Ember n’ Grill</h3><p>Smoky, bold and built for orders — full menu, cart and confirmation in a few taps.</p><a class="btn" href="https://qliqora.github.io/grill-restaurant-store/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/redvolt.jpg" alt="RedVolt electronics store website"></div>
+            <div class="wc-body"><span class="niche">Electronics Store</span><h3>RedVolt</h3><p>Black-and-red electronics store with fast product browsing and a checkout that finishes.</p><a class="btn" href="https://qliqora.github.io/redvolt-electronics-store/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+          <article class="work-card slide">
+            <div class="thumb"><img src="assets/crumb.jpg" alt="Daily Crumb bakery one-page website"></div>
+            <div class="wc-body"><span class="niche">Bakery — One-Page</span><h3>Daily Crumb</h3><p>Our Standard one-page build: menu, gallery and WhatsApp ordering on a single clean page.</p><a class="btn" href="https://qliqora.github.io/standard-demo-simple-one-page-website/" target="_blank" rel="noopener">Visit live site</a></div>
+          </article>
+        </div>
+      </div>
+      <div class="slider-nav">
+        <button class="slider-arrow" data-prev aria-label="Previous store"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 12H5m6 7-7-7 7-7"/></svg></button>
+        <div class="slider-dots"></div>
+        <button class="slider-arrow" data-next aria-label="Next store"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+      </div>
     </div>
     <div style="margin-top:22px"><a class="btn btn-ghost" href="work.html">View all work <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a></div>
   </div>
@@ -207,7 +284,7 @@ setTimeout(function(){
     <div class="grid" style="gap:11px">
       <div class="pkg-mini rv"><div><h3>Premium Business Website</h3><p>Multi-page, booking, chat assistant</p></div><div class="pr">PKR 15,000<small>Offer: PKR 10,000</small></div></div>
       <div class="pkg-mini rv"><div><h3>Online Store</h3><p>Products, cart, Order Now checkout</p></div><div class="pr">PKR 15,000</div></div>
-      <div class="pkg-mini rv"><div><h3>One-Page Website</h3><p>Clean, fast, everything on one page</p></div><div class="pr">PKR 15,000</div></div>
+      <div class="pkg-mini rv"><div><h3>One-Page Website</h3><p>Clean, fast, everything on one page</p></div><div class="pr">PKR 10,000</div></div>
       <div class="pkg-mini rv"><div><h3>Website Care Package</h3><p>Updates, changes &amp; support, monthly</p></div><div class="pr">PKR 5,000<small>per month</small></div></div>
     </div>
     <div style="margin-top:22px"><a class="btn" href="packages.html">See full packages</a></div>
@@ -235,7 +312,7 @@ setTimeout(function(){
     <span class="sec-tag">Questions</span>
     <h2 class="sec-title">Before you ask</h2>
     <p class="sec-sub">The things every business owner asks us first.</p>
-    <details><summary>How much does a website cost?</summary><p>Our packages are fixed: Premium Business Website PKR 15,000 (limited-time offer PKR 10,000), Online Store PKR 15,000, One-Page Website PKR 15,000. The optional Care Package is PKR 5,000 per month. No hidden charges.</p></details>
+    <details><summary>How much does a website cost?</summary><p>Our packages are fixed: Premium Business Website PKR 15,000 (limited-time offer PKR 10,000), Online Store PKR 15,000, One-Page Website PKR 10,000. The optional Care Package is PKR 5,000 per month. No hidden charges.</p></details>
     <details><summary>Do I pay before seeing anything?</summary><p>No. Your first demo is free — we build your business as a sample website and send it to you. You pay 50% advance only after you like the demo, and the remaining 50% when your website goes live.</p></details>
     <details><summary>How long does it take?</summary><p>A one-page website takes a few days. Bigger stores and multi-page websites usually go live within one to two weeks, depending on the number of pages and products.</p></details>
     <details><summary>What do you need from me?</summary><p>Your business name, your services or products with prices, and your own photos if you want them used. A logo if you have one — if not, we design a clean one for the site. We handle everything else.</p></details>
