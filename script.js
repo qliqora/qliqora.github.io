@@ -20,7 +20,7 @@
     o.connect(g); g.connect(c.destination);
     o.start(start); o.stop(start + dur + 0.05);
   }
-  /* noise burst through a sweeping filter — the base of thwip / whoosh / slide */
+  /* noise burst through a sweeping filter — the base of the slide sound */
   function noiseBurst(dur, fFrom, fTo, vol, type){
     var c = ctx(); if(!c) return;
     var t = c.currentTime;
@@ -38,11 +38,46 @@
     src.connect(flt); flt.connect(g); g.connect(c.destination);
     src.start(t); src.stop(t + dur + 0.05);
   }
-  /* Sound split: thwip ONLY on button clicks. Every slide / slideshow
-     movement gets ONLY a smooth whoosh — never the thwip. */
-  function thwip(){ try{ noiseBurst(0.09, 2600, 480, 0.09); tone(320, 0, 0.07, 0.014, "triangle"); }catch(e){} }
-  function whoosh(){ try{ noiseBurst(0.55, 260, 1350, 0.042); }catch(e){} }
-  function slideSnd(){ try{ noiseBurst(0.45, 300, 1150, 0.035); }catch(e){} }
+  /* Sound split (Rafay, 2026-12-11): buttons get a proper soft button
+     click, slides get a proper smooth slide sound. No thak-thak. */
+  function btnClick(){
+    try{
+      var c = ctx(); if(!c) return;
+      var t = c.currentTime;
+      /* soft premium tap: quick gentle pitch rise, no noise */
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(740, t);
+      o.frequency.exponentialRampToValueAtTime(1180, t + 0.055);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.045, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + 0.16);
+    }catch(e){}
+  }
+  function slideNoise(dur, fFrom, fTo, vol){
+    var c = ctx(); if(!c) return;
+    var t = c.currentTime;
+    var len = Math.max(1, (c.sampleRate * dur) | 0);
+    var buf = c.createBuffer(1, len, c.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i = 0; i < len; i++){ d[i] = Math.random() * 2 - 1; }
+    var src = c.createBufferSource(); src.buffer = buf;
+    var flt = c.createBiquadFilter(); flt.type = "bandpass"; flt.Q.value = 0.8;
+    flt.frequency.setValueAtTime(fFrom, t);
+    flt.frequency.exponentialRampToValueAtTime(fTo, t + dur * 0.55);
+    flt.frequency.exponentialRampToValueAtTime(fFrom * 1.4, t + dur);
+    var g = c.createGain();
+    /* slow attack + slow release = smooth slide, never a thak */
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(flt); flt.connect(g); g.connect(c.destination);
+    src.start(t); src.stop(t + dur + 0.05);
+  }
+  function whoosh(){ try{ slideNoise(0.6, 320, 1250, 0.04); }catch(e){} }
+  function slideSnd(){ try{ slideNoise(0.5, 380, 1150, 0.034); }catch(e){} }
 
   /* slideshow whoosh stays silent until the visitor has touched the page
      (browser autoplay rules + no surprise sound on load) */
@@ -53,7 +88,7 @@
   document.addEventListener("click", function(e){
     if(e.target.closest("#enterBtn, .slider-arrow, .slider-dot")) return; /* those play their own sounds */
     var t = e.target.closest("button, .btn, .chip, .back-btn, .contact-card, .tabbar a");
-    if(t) thwip();
+    if(t) btnClick();
   });
 
   /* ---------- entrance gate (home only) ----------
@@ -85,10 +120,10 @@
         try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
         if(reduce){ plainDismiss(); return; }
         try{
-          thwip();                                   /* figure jumps out */
+          btnClick();                                /* figure jumps out */
           gate.classList.add("fig-out");
           setTimeout(function(){                     /* web shoots up */
-            thwip();
+            btnClick();
             gate.classList.add("web-out");
           }, 240);
           setTimeout(function(){                     /* web pulls the gate up */
@@ -242,6 +277,8 @@
     var hCap  = document.getElementById("heroCap");
     var hDotsBox = document.getElementById("heroDots");
     var hIdx = 0, hDots = [], hVisible = true, hTimer = null;
+    /* preload every store image up front so no slide arrives late */
+    himgs.forEach(function(im){ var p = new Image(); p.src = im.getAttribute("src"); });
     himgs.forEach(function(_, i){
       var s = document.createElement("span");
       if(i === 0) s.className = "on";
@@ -262,14 +299,14 @@
           hName.textContent = himgs[hIdx].getAttribute("data-name") || "";
           hSub.textContent  = himgs[hIdx].getAttribute("data-sub") || "";
           hCap.classList.remove("fading");
-        }, 360);
+        }, 200);
       }
       if(interacted && hVisible && !document.hidden) slideSnd();
     }
     if(!hReduce && himgs.length > 1){
       hTimer = setInterval(function(){
         if(hVisible && !document.hidden) heroNext();
-      }, 3400);
+      }, 2200);
       if("IntersectionObserver" in window){
         new IntersectionObserver(function(en){
           hVisible = en[0].isIntersecting;
