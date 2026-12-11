@@ -359,8 +359,9 @@
   });
 
   /* ---------- hero store slideshow (home phone) ----------
-     All 8 stores crossfade one by one; caption + dots follow.
-     Movement sound = smooth whoosh only, and only after first touch. */
+     MANUAL ONLY (Rafay, 2026-12-11): no auto-slide, no repeated sound.
+     The visitor swipes left/right or taps a dot; caption + dots follow.
+     Movement sound = smooth slide sound, only on that manual change. */
   var heroShow = document.getElementById("heroShow");
   if(heroShow){
     var himgs = heroShow.querySelectorAll("img");
@@ -368,22 +369,16 @@
     var hSub  = document.getElementById("heroSub");
     var hCap  = document.getElementById("heroCap");
     var hDotsBox = document.getElementById("heroDots");
-    var hIdx = 0, hDots = [], hVisible = true, hTimer = null;
+    var hIdx = 0, hDots = [];
     /* preload every store image up front so no slide arrives late */
     himgs.forEach(function(im){ var p = new Image(); p.src = im.getAttribute("src"); });
-    himgs.forEach(function(_, i){
-      var s = document.createElement("span");
-      if(i === 0) s.className = "on";
-      hDotsBox.appendChild(s); hDots.push(s);
-    });
-    var hReduce = false;
-    try{ hReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
-    function heroNext(){
-      var next = (hIdx + 1) % himgs.length;
+    function heroGoTo(i){
+      var next = (i + himgs.length) % himgs.length;
+      if(next === hIdx) return;
       himgs[hIdx].classList.remove("on");
       himgs[next].classList.add("on");
-      hDots[hIdx].classList.remove("on");
-      hDots[next].classList.add("on");
+      if(hDots[hIdx]) hDots[hIdx].classList.remove("on");
+      if(hDots[next]) hDots[next].classList.add("on");
       hIdx = next;
       if(hCap && hName && hSub){
         hCap.classList.add("fading");
@@ -393,18 +388,25 @@
           hCap.classList.remove("fading");
         }, 200);
       }
-      if(interacted && hVisible && !document.hidden) slideSnd();
+      slideSnd();
     }
-    if(!hReduce && himgs.length > 1){
-      hTimer = setInterval(function(){
-        if(hVisible && !document.hidden) heroNext();
-      }, 2200);
-      if("IntersectionObserver" in window){
-        new IntersectionObserver(function(en){
-          hVisible = en[0].isIntersecting;
-        }, {threshold: 0.25}).observe(heroShow);
-      }
-    }
+    himgs.forEach(function(im, i){
+      var s = document.createElement("button");
+      s.type = "button";
+      if(i === 0) s.className = "on";
+      s.setAttribute("aria-label", "Show " + (im.getAttribute("data-name") || ("store " + (i + 1))));
+      s.addEventListener("click", function(){ heroGoTo(i); });
+      hDotsBox.appendChild(s); hDots.push(s);
+    });
+    /* manual swipe only — vertical page scroll stays untouched */
+    var hStartX = null;
+    heroShow.addEventListener("pointerdown", function(e){ hStartX = e.clientX; });
+    heroShow.addEventListener("pointerup", function(e){
+      if(hStartX === null) return;
+      var dx = e.clientX - hStartX; hStartX = null;
+      if(Math.abs(dx) > 42) heroGoTo(hIdx + (dx < 0 ? 1 : -1));
+    });
+    heroShow.addEventListener("pointercancel", function(){ hStartX = null; });
   }
 
   /* ---------- Make Your Demo questionnaire (demo.html only) ----------

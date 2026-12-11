@@ -196,7 +196,8 @@ nav.main-nav a.active{border-bottom:2px solid var(--red);padding-bottom:2px}
 }
 .phone-notch{width:86px;height:5px;border-radius:3px;background:#2c2c2c;margin:2px auto 10px}
 /* hero store slideshow — all 8 stores crossfade inside the phone */
-.phone-show{position:relative;width:100%;height:318px;border-radius:25px;overflow:hidden;background:#161616}
+.phone-show{position:relative;width:100%;height:318px;border-radius:25px;overflow:hidden;background:#161616;touch-action:pan-y;cursor:grab}
+.phone-show:active{cursor:grabbing}
 .phone-show img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
   opacity:0;transform:scale(1.07);
@@ -206,11 +207,11 @@ nav.main-nav a.active{border-bottom:2px solid var(--red);padding-bottom:2px}
 .phone-cap-text{transition:opacity .35s ease}
 .phone-cap-text.fading{opacity:0}
 .phone-dots{display:flex;justify-content:center;gap:6px;padding:11px 0 4px}
-.phone-dots span{
-  width:6px;height:6px;border-radius:99px;background:#3a3a3a;
-  transition:width .35s ease,background-color .35s ease;
+.phone-dots span,.phone-dots button{
+  width:6px;height:6px;border:0;padding:0;border-radius:99px;background:#3a3a3a;
+  transition:width .35s ease,background-color .35s ease;cursor:pointer;
 }
-.phone-dots span.on{background:var(--red);width:18px}
+.phone-dots span.on,.phone-dots button.on{background:var(--red);width:18px}
 .phone-caption{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:13px 6px 5px;text-align:left;
