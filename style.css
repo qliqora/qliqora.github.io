@@ -505,3 +505,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .hero-badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:9px 18px;border:1.5px solid #b3001b;border-radius:999px;background:rgba(179,0,27,.14);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:clamp(15px,4.2vw,19px);font-weight:700;letter-spacing:.02em;box-shadow:0 0 22px rgba(179,0,27,.45)}
 .hero-badge-dot{width:10px;height:10px;border-radius:50%;background:#ff2a3c;box-shadow:0 0 10px #ff2a3c;animation:heroBadgePulse 1.6s ease-in-out infinite;flex:none}
 @keyframes heroBadgePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
+
+/* page transition: soft fade-in on every page */
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body{animation:pageIn .45s ease both}
+/* portfolio cards lift gently on hover/tap */
+.work-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.work-card:hover{transform:translateY(-4px);border-color:rgba(179,0,27,.55);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion: reduce){body{animation:none}.work-card{transition:none}}
