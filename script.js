@@ -458,6 +458,15 @@
       animation:"Animation style", design:"Design style", layout:"Layout", features:"Features",
       pages:"Pages", extra:"Anything else", email:"Email", phone:"WhatsApp number"};
     var answers = {}, step = 0, done = false;
+    var customMain = "#000000", customAccent = "#b3001b", fontsOpen = false;
+    var submitting = false, submitted = false;
+    var ALL_FONTS = [
+      {g:"Bold / Strong", fonts:["Montserrat","Oswald","Bebas Neue","Anton"]},
+      {g:"Clean / Modern", fonts:["Poppins","Roboto","Open Sans","Lato"]},
+      {g:"Elegant", fonts:["Playfair Display","Cormorant Garamond","Libre Baskerville","Cinzel"]},
+      {g:"Handwritten / Cursive", fonts:["Great Vibes","Dancing Script","Pacifico","Caveat"]},
+      {g:"Stylish / Display", fonts:["Abril Fatface","Lobster","Righteous","Alfa Slab One"]}
+    ];
 
     function el(tag, cls, text){ var d = document.createElement(tag); if(cls) d.className = cls; if(text != null) d.textContent = text; return d; }
     function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim()); }
@@ -493,7 +502,7 @@
         qBody.innerHTML = "";
         var wrap = el("div", "quiz-done");
         wrap.appendChild(el("div", "big", "That is everything we need."));
-        wrap.appendChild(el("p", "quiz-sub", "Send this brief to us on WhatsApp and we will build your free demo from it. Remember: up to two revisions are included, and if the first demo is not right, we revise it once more."));
+        wrap.appendChild(el("p", "quiz-sub", "Check your answers below, then tap Submit — your brief comes straight to us and we build your free demo from it."));
         STEPS.forEach(function(s){
           if(s.key === "contact") return;
           var a = answers[s.key]; if(!a || (Array.isArray(a) && !a.length)) return;
@@ -509,8 +518,12 @@
           wrap.appendChild(row);
         });
         var msg = buildMessage();
+        var thanks = el("div", "quiz-thanks"); thanks.style.display = "none";
+        wrap.appendChild(thanks);
         var cta = el("div", "quiz-cta");
-        var wa = el("a", "btn", "Send on WhatsApp");
+        var submitBtn = el("button", "btn", "Submit");
+        submitBtn.type = "button";
+        var wa = el("a", "btn btn-ghost", "Send on WhatsApp instead");
         wa.href = "https://wa.me/923100113736?text=" + encodeURIComponent(msg);
         wa.target = "_blank"; wa.rel = "noopener";
         var chat = el("button", "btn btn-ghost", "Continue in chat instead");
@@ -518,7 +531,45 @@
         chat.addEventListener("click", function(){
           if(window.__qliqoraOpenChat) window.__qliqoraOpenChat(msg);
         });
-        cta.appendChild(wa); cta.appendChild(chat);
+        function showThanks(failed){
+          thanks.innerHTML = "";
+          thanks.appendChild(el("h3", null, "Thank you — we have your brief."));
+          thanks.appendChild(el("p", null, "Your free demo will be ready within 24 hours and sent to your email and WhatsApp number, made the way you asked. If you do not like it, one revision is included — just tell us what to change."));
+          if(failed){
+            thanks.appendChild(el("p", null, "To be safe, please also send your brief on WhatsApp with the button below, so nothing gets lost."));
+            wa.classList.remove("btn-ghost");
+          }
+          thanks.style.display = "";
+          submitBtn.style.display = "none";
+          thanks.scrollIntoView({behavior:"smooth", block:"center"});
+        }
+        submitBtn.addEventListener("click", function(){
+          if(submitting || submitted) return;
+          submitting = true;
+          submitBtn.disabled = true; submitBtn.textContent = "Sending...";
+          var payload = {_subject:"New demo request \u2014 Qliqora website", _template:"table", _captcha:"false"};
+          STEPS.forEach(function(st){
+            if(st.key === "contact") return;
+            var a = answers[st.key]; if(!a || (Array.isArray(a) && !a.length)) return;
+            payload[LABELS[st.key]] = Array.isArray(a) ? a.join(", ") : a;
+          });
+          payload["Email"] = answers.email || "";
+          payload["WhatsApp number"] = answers.phone || "";
+          payload["Full brief"] = msg;
+          fetch("https://formsubmit.co/ajax/qliqorastud@gmail.com", {
+            method:"POST",
+            headers:{"Content-Type":"application/json", "Accept":"application/json"},
+            body: JSON.stringify(payload)
+          }).then(function(r){
+            if(!r.ok) throw new Error("send failed");
+            return r.json().catch(function(){ return {}; });
+          }).then(function(){
+            submitted = true; submitting = false; showThanks(false);
+          }).catch(function(){
+            submitted = true; submitting = false; showThanks(true);
+          });
+        });
+        cta.appendChild(submitBtn); cta.appendChild(wa); cta.appendChild(chat);
         wrap.appendChild(cta);
         qBody.appendChild(wrap);
         return;
@@ -571,6 +622,85 @@
           grid.appendChild(b);
         });
         qBody.appendChild(grid);
+        if(s.key === "palette"){
+          var isCustom = String(answers.palette || "").indexOf("Custom:") === 0;
+          if(isCustom){
+            var m = /main\s*(#[0-9a-fA-F]{6}).*accent\s*(#[0-9a-fA-F]{6})/.exec(answers.palette);
+            if(m){ customMain = m[1]; customAccent = m[2]; }
+          }
+          var box = el("div", "custom-colours" + (isCustom ? " sel" : ""));
+          box.appendChild(el("h3", null, "Customise your own colours"));
+          box.appendChild(el("p", null, "None of the palettes above feel right? Pick your own main colour and accent colour."));
+          var preview = el("div", "colour-preview");
+          var pvMain = el("i"), pvAccent = el("i");
+          preview.appendChild(pvMain); preview.appendChild(pvAccent);
+          function paint(){
+            pvMain.style.background = customMain; pvAccent.style.background = customAccent;
+          }
+          [["Main colour", "main"], ["Accent colour", "accent"]].forEach(function(pair){
+            var row = el("div", "colour-row");
+            var lab = el("label", null, pair[0]);
+            var pick = document.createElement("input");
+            pick.type = "color"; pick.className = "colour-pick";
+            pick.value = (pair[1] === "main") ? customMain : customAccent;
+            pick.setAttribute("aria-label", pair[0]);
+            var hex = el("span", "hex", pick.value);
+            pick.addEventListener("input", function(){
+              if(pair[1] === "main") customMain = pick.value; else customAccent = pick.value;
+              hex.textContent = pick.value;
+              answers.palette = "Custom: main " + customMain + ", accent " + customAccent;
+              box.classList.add("sel");
+              var opts = grid.querySelectorAll(".opt");
+              for(var i = 0; i < opts.length; i++){
+                opts[i].classList.remove("sel");
+                var tk = opts[i].querySelector(".tick"); if(tk) tk.textContent = "";
+              }
+              paint(); qNext.disabled = false;
+              qHint.textContent = "Your custom colours are selected — tap Next.";
+            });
+            row.appendChild(lab); row.appendChild(pick); row.appendChild(hex);
+            box.appendChild(row);
+          });
+          box.appendChild(preview); paint();
+          qBody.appendChild(box);
+          if(isCustom) qHint.textContent = "Your custom colours are selected — tap Next.";
+        }
+        if(s.key === "font"){
+          var toggle = el("button", "fonts-toggle" + (fontsOpen ? " open" : ""));
+          toggle.type = "button";
+          toggle.setAttribute("aria-expanded", fontsOpen ? "true" : "false");
+          toggle.appendChild(el("span", null, fontsOpen ? "Hide all fonts" : "See all fonts"));
+          toggle.appendChild(el("span", "chev", "\u2304"));
+          var all = el("div", "fonts-all" + (fontsOpen ? " open" : ""));
+          ALL_FONTS.forEach(function(group){
+            var g = el("div", "font-group");
+            g.appendChild(el("h4", null, group.g));
+            var fg = el("div", "font-grid");
+            group.fonts.forEach(function(fname){
+              var fb = el("button", "font-opt" + (answers.font === fname ? " sel" : ""));
+              fb.type = "button";
+              var fs = el("span", "fs", "Aa — Your Business");
+              fs.style.fontFamily = "'" + fname + "',sans-serif";
+              fb.appendChild(fs);
+              fb.appendChild(el("small", null, fname));
+              fb.addEventListener("click", function(){
+                answers.font = fname; render();
+                setTimeout(function(){ if(step < STEPS.length - 1){ step++; render(); } }, 260);
+              });
+              fg.appendChild(fb);
+            });
+            g.appendChild(fg); all.appendChild(g);
+          });
+          toggle.addEventListener("click", function(){
+            fontsOpen = !fontsOpen;
+            toggle.classList.toggle("open", fontsOpen);
+            all.classList.toggle("open", fontsOpen);
+            toggle.setAttribute("aria-expanded", fontsOpen ? "true" : "false");
+            toggle.firstChild.textContent = fontsOpen ? "Hide all fonts" : "See all fonts";
+          });
+          qBody.appendChild(toggle);
+          qBody.appendChild(all);
+        }
         if(s.type === "multi") qHint.textContent = "Pick at least one, then tap Next.";
       }else if(s.type === "contact"){
         var fields = [

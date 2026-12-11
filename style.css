@@ -51,7 +51,7 @@ nav.main-nav a{
 }
 nav.main-nav a:hover,nav.main-nav a.active{color:var(--white)}
 nav.main-nav a.active{border-bottom:2px solid var(--red);padding-bottom:2px}
-@media(max-width:560px){ nav.main-nav{gap:15px} nav.main-nav a{font-size:13px} .brand span{font-size:16px} }
+@media(max-width:560px){ .hd-in{gap:14px} .brand{flex-shrink:0} .brand img{width:30px;height:30px} .brand span{font-size:15px;letter-spacing:.08em} nav.main-nav{gap:11px;margin-left:auto} nav.main-nav a{font-size:12px} }
 
 /* ---------- shortcut strip ---------- */
 .strip{border-bottom:1px solid var(--line);background:var(--panel)}
@@ -563,3 +563,35 @@ button.hero-badge{cursor:pointer}
 button.hero-badge:active{transform:scale(.97)}
 /* 5-item tabbar fits small phones */
 @media(max-width:400px){.tabbar a{font-size:10px}.tabbar a svg{width:20px;height:20px}}
+
+/* ---------- demo: custom colours + all fonts + submit ---------- */
+.custom-colours{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel2)}
+.custom-colours.sel{border-color:var(--red);background:rgba(179,0,27,.10)}
+.custom-colours h3{font-size:16px;margin-bottom:4px}
+.custom-colours p{color:var(--grey);font-size:13.5px;margin-bottom:14px}
+.colour-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.colour-row label{flex:1;font-weight:600;font-size:14.5px}
+.colour-row .hex{font-family:monospace;font-size:13px;color:var(--grey);min-width:74px;text-align:right}
+input[type=color].colour-pick{-webkit-appearance:none;appearance:none;width:58px;height:44px;border:2px solid var(--line);border-radius:12px;background:none;padding:0;cursor:pointer;flex:0 0 auto}
+input[type=color].colour-pick::-webkit-color-swatch-wrapper{padding:3px}
+input[type=color].colour-pick::-webkit-color-swatch{border:none;border-radius:8px}
+input[type=color].colour-pick::-moz-color-swatch{border:none;border-radius:8px}
+.colour-preview{height:46px;border-radius:12px;margin-top:14px;border:1px solid var(--line);display:flex;overflow:hidden}
+.colour-preview i{flex:1;display:block}
+.fonts-toggle{width:100%;margin-top:16px;background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.fonts-toggle .chev{transition:transform .3s ease;color:var(--red);font-size:18px}
+.fonts-toggle.open .chev{transform:rotate(180deg)}
+.fonts-all{overflow:hidden;max-height:0;transition:max-height .45s ease}
+.fonts-all.open{max-height:2400px}
+.font-group{margin-top:20px}
+.font-group h4{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.font-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.font-grid{grid-template-columns:1fr 1fr}}
+.font-opt{text-align:left;background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;width:100%}
+.font-opt .fs{display:block;font-size:21px;line-height:1.3}
+.font-opt small{display:block;color:var(--grey);font-size:12.5px;margin-top:3px;font-family:'Inter',sans-serif}
+.font-opt.sel{border-color:var(--red);background:rgba(179,0,27,.13)}
+.quiz-thanks{border:1px solid var(--red);background:rgba(179,0,27,.10);border-radius:14px;padding:20px;margin:20px 0 4px}
+.quiz-thanks h3{font-size:19px;margin-bottom:8px}
+.quiz-thanks p{color:var(--grey);font-size:14.5px}
+.quiz-cta .btn:disabled{opacity:.55;cursor:wait}
