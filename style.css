@@ -398,12 +398,12 @@ footer{border-top:1px solid var(--line);background:var(--panel);padding:42px 0 3
 .copy{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--grey2);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* ---------- bottom toolbar (app-style, all pages) ---------- */
-body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:250;
   display:flex;background:rgba(5,5,5,.97);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom);
+  padding-bottom:calc(38px + env(safe-area-inset-bottom));
   box-shadow:0 -12px 30px rgba(0,0,0,.55);
 }
 .tabbar a{
@@ -424,7 +424,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 
 /* ---------- chatbot (floats above the bottom toolbar) ---------- */
 #chatBtn{
-  position:fixed;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:300;width:58px;height:58px;border-radius:50%;
+  position:fixed;right:18px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:300;width:58px;height:58px;border-radius:50%;
   background:var(--black);border:2px solid var(--red);cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 18px rgba(179,0,27,.75),0 0 42px rgba(179,0,27,.35),inset 0 0 12px rgba(179,0,27,.25);
@@ -433,7 +433,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 #chatBtn svg{width:27px;height:27px;stroke:var(--white);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #chatPanel{
-  position:fixed;right:18px;bottom:calc(152px + env(safe-area-inset-bottom));z-index:300;width:min(92vw,344px);
+  position:fixed;right:18px;bottom:calc(190px + env(safe-area-inset-bottom));z-index:300;width:min(92vw,344px);
   background:var(--panel);border:1px solid var(--red);border-radius:18px;overflow:hidden;
   box-shadow:0 0 30px rgba(179,0,27,.35);display:none;flex-direction:column;
 }
