@@ -506,10 +506,3 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .hero-badge-dot{width:10px;height:10px;border-radius:50%;background:#ff2a3c;box-shadow:0 0 10px #ff2a3c;animation:heroBadgePulse 1.6s ease-in-out infinite;flex:none}
 @keyframes heroBadgePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
 
-/* page transition: soft fade-in on every page */
-@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-body{animation:pageIn .45s ease both}
-/* portfolio cards lift gently on hover/tap */
-.work-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
-.work-card:hover{transform:translateY(-4px);border-color:rgba(179,0,27,.55);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-@media (prefers-reduced-motion: reduce){body{animation:none}.work-card{transition:none}}
