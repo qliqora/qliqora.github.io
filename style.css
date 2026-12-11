@@ -506,3 +506,60 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .hero-badge-dot{width:10px;height:10px;border-radius:50%;background:#ff2a3c;box-shadow:0 0 10px #ff2a3c;animation:heroBadgePulse 1.6s ease-in-out infinite;flex:none}
 @keyframes heroBadgePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
 
+
+/* ---------- Make Your Demo questionnaire ---------- */
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px}
+.quiz-top{display:flex;justify-content:space-between;font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+.quiz-top #quizPct{color:var(--red)}
+.quiz-bar{height:6px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-bottom:24px}
+.quiz-bar i{display:block;height:100%;width:9%;background:var(--red);border-radius:99px;transition:width .35s ease}
+.quiz-q{font-family:'Archivo',sans-serif;font-size:clamp(21px,5.6vw,28px);font-weight:800;line-height:1.18;margin-bottom:8px}
+.quiz-sub{color:var(--grey);font-size:14.5px;margin-bottom:20px;max-width:520px}
+.opts{display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{
+  display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;width:100%;
+  background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;
+  color:var(--white);font-family:'Inter',sans-serif;font-size:15.5px;font-weight:600;
+  padding:16px;min-height:58px;transition:border-color .15s ease,background-color .15s ease,transform .15s ease;
+}
+.opt small{display:block;color:var(--grey);font-size:13px;font-weight:400;margin-top:2px}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--red);background:rgba(179,0,27,.13)}
+.opt .tick{
+  margin-left:auto;flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+  border:1.5px solid #3d3d3d;color:var(--white);font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.opt.sel .tick{background:var(--red);border-color:var(--red)}
+.swatches{display:inline-flex;flex:0 0 auto}
+.swatches i{width:26px;height:26px;border-radius:50%;border:2px solid var(--panel);margin-left:-8px;display:block}
+.swatches i:first-child{margin-left:0}
+.font-sample{display:block;font-size:19px;font-weight:700;line-height:1.25}
+.quiz-input{
+  width:100%;background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;
+  color:var(--white);font-family:'Inter',sans-serif;font-size:16px;padding:16px;min-height:58px;
+}
+.quiz-input::placeholder{color:var(--grey2)}
+.quiz-input:focus{border-color:var(--red);outline:none}
+textarea.quiz-input{min-height:110px;resize:vertical}
+.quiz-label{display:block;font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin:0 0 8px}
+.quiz-field{margin-bottom:18px}
+.quiz-err{color:#ff6b7a;font-size:13.5px;margin-top:7px;display:none}
+.quiz-err.show{display:block}
+.quiz-nav{display:flex;gap:12px;margin-top:24px}
+.quiz-nav .btn{flex:1;padding:15px 18px}
+.quiz-nav .btn:disabled{opacity:.38;cursor:not-allowed}
+.quiz-hint{color:var(--grey2);font-size:13.5px;margin-top:13px;min-height:20px;text-align:center}
+.quiz-done .big{font-family:'Archivo',sans-serif;font-size:clamp(23px,6vw,32px);font-weight:800;line-height:1.15;margin-bottom:10px}
+.sum-row{display:flex;justify-content:space-between;gap:18px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.sum-row b{color:var(--grey);font-weight:600;flex:0 0 auto}
+.sum-row span{text-align:right;word-break:break-word}
+.quiz-cta{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.quiz-cta .btn{width:100%}
+@media(min-width:560px){.quiz-cta{flex-direction:row}.quiz-cta .btn{flex:1;width:auto}}
+/* hero badge is a real button now */
+button.hero-badge{cursor:pointer}
+button.hero-badge:active{transform:scale(.97)}
+/* 5-item tabbar fits small phones */
+@media(max-width:400px){.tabbar a{font-size:10px}.tabbar a svg{width:20px;height:20px}}
