@@ -669,3 +669,7 @@ input[type=color].colour-pick::-moz-color-swatch{border:none;border-radius:8px}
   .sw-mobile{right:14px;bottom:16px;width:26%;border-radius:16px}
   .sw-copy p{font-size:15.5px}
 }
+
+/*resp-fix-2026-12-12 small screens*/
+@media(max-width:400px){.wrap{padding:0 12px}.hd-in{gap:8px}.brand{gap:6px}.brand img{width:26px;height:26px}.brand span{font-size:13px;letter-spacing:.05em}nav.main-nav{gap:8px}nav.main-nav a{font-size:11px}.strip-in{padding:10px 12px}}
+html,body{overflow-x:clip}
